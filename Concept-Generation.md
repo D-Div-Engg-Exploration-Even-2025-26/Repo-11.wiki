@@ -9,3 +9,14 @@
 
 
 4:generated concepts:
+concept 1:from PIL import Image
+
+
+img = Image.open("<img width="1280" height="960" alt="image" src="https://github.com/user-attachments/assets/c301c0eb-c882-4a92-adac-78219d18a509" />")
+
+# Resize image
+img = img.resize((150, 100))
+
+img.save("resized.jpg")
+
+print("Image resized successfully")
