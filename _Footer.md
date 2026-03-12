@@ -7,11 +7,11 @@ Caterpillar Robot Project Team
 
 | Name | Roll Number | SRN |
 |-----|-----|-----|
-| Mihir Joshi | 416 | Project coordination and design |
-| Raju Pujari| 417 | Programming and control system |
-| Sumit  | 415 | Circuit and motor setup |
-| Sahna Belgaunkar | 422 | Wiki and report writing |
-| Janhavi Soudi | Documentation | Wiki and report writing |
+| Mihir Joshi | 416 | 01FE25BCS353 |
+| Raju Pujari| 417 | 01FE25BCS354 |
+| Sumit  | 415 | 01FE25BCS|
+| Sahna Belgaunkar | 422 | 01FE25BCS |
+| Janhavi Soudi | 420 | 01FE25BCS |
 
 ## Project Guide
 N Akshaykumar
