@@ -9,7 +9,7 @@ Caterpillar Robot Project Team
 |-----|-----|-----|
 | Mihir Joshi | 416 | 01FE25BCS353 |
 | Raju Pujari| 417 | 01FE25BCS354 |
-| Sumit  | 415 | 01FE25BCS|
+| Sumit Kumar | 415 | 01FE25BCS352|
 | Sahna Belgaunkar | 422 | 01FE25BCS |
 | Janhavi Soudi | 420 | 01FE25BCS |
 
