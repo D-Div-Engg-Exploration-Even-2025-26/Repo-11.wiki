@@ -1,7 +1,7 @@
 # Team Information
 
 ## Team Name
-Caterpillar Robot Project Team
+Team 11(Caterpillar Robot Project Team)
 
 ## Team Members
 
