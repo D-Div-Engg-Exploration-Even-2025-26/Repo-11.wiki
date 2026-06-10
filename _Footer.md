@@ -27,13 +27,10 @@ Step                    Angle
 4                        90
 
 Time delay between each movement:
-
                                   t=1s
 Angular displacement per step:
-
                                   θ=30∘
 Angular velocity:
-
                                   ω=30∘/s
 or
 
@@ -48,9 +45,7 @@ Assuming an arm length L,
 X=Lcosθ
 Y=Lsinθ
 Z=0
-
 because the servo rotates in one plane.
-
 
 Coordinates
 | Step | Servo Angle (°) | Time (s) |
@@ -73,7 +68,6 @@ If the servo horn length is 10 cm,
 **4. Torque Requirement**
 
 For a load,
-
                                   T=F×r
 where
 
