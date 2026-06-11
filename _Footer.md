@@ -1,90 +1,181 @@
-**1. Motor Selected**
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motor and Adaptor Calculations</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            margin:40px;
+            line-height:1.6;
+            background:#f4f4f4;
+        }
+        .container{
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+        h1,h2{
+            color:#003366;
+        }
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin:15px 0;
+        }
+        table, th, td{
+            border:1px solid black;
+        }
+        th, td{
+            padding:10px;
+            text-align:center;
+        }
+        .formula{
+            background:#eef;
+            padding:10px;
+            border-radius:5px;
+        }
+    </style>
+</head>
+<body>
 
-Motor Type: Servo Motor
-Controller: ESP32
-Control Pin: GPIO 26
+<div class="container">
 
-Reasons for Selection:
+<h1>Motor and Adaptor Calculations</h1>
 
-Precise angular position control.
-Easy interfacing with ESP32 using PWM.
-Low power consumption.
-Suitable for small-scale prototype applications.
+<h2>1. Motor Selected</h2>
 
+<p><strong>Motor Type:</strong> Servo Motor</p>
+<p><strong>Controller:</strong> ESP32</p>
+<p><strong>Control Pin:</strong> GPIO 26</p>
 
-**2. Motor Operation**
+<h3>Reasons for Selection</h3>
+<ul>
+    <li>Precise angular position control.</li>
+    <li>Easy interfacing with ESP32 using PWM.</li>
+    <li>Low power consumption.</li>
+    <li>Suitable for small-scale prototype applications.</li>
+</ul>
 
-The ESP32 controls the servo motor through PWM signals.
-The programmed sequence is:
-Step                    Angle
+<hr>
 
-1                        60
+<h2>2. Motor Operation</h2>
 
-2                        90
+<p>The ESP32 controls the servo motor using PWM signals.</p>
 
-3                        120
+<table>
+<tr>
+<th>Step</th>
+<th>Servo Angle (°)</th>
+</tr>
+<tr><td>1</td><td>60</td></tr>
+<tr><td>2</td><td>90</td></tr>
+<tr><td>3</td><td>120</td></tr>
+<tr><td>4</td><td>90</td></tr>
+</table>
 
-4                        90
+<p><strong>Time delay between movements:</strong> 1 s</p>
 
-Time delay between each movement:
-                                  t=1s
-Angular displacement per step:
-                                  θ=30∘
-Angular velocity:
-                                  ω=30∘/s
+<p><strong>Angular displacement per step:</strong> 30°</p>
+
+<div class="formula">
+Angular Velocity:
+<br><br>
+ω = θ / t
+<br>
+ω = 30°/s
+<br><br>
 or
+<br><br>
+ω = 0.524 rad/s
+</div>
 
-                               ω=0.524 rad/s
+<hr>
 
-**3. Motion Analysis**
+<h2>3. Motion Analysis</h2>
 
-Since only one servo motor is used, motion occurs about a single rotational axis.
+<p>The servo motor rotates about a single rotational axis.</p>
 
-Assuming an arm length L,
+<p>Assuming servo horn length = L:</p>
 
-X=Lcosθ
-Y=Lsinθ
-Z=0
-because the servo rotates in one plane.
+<div class="formula">
+X = L cosθ
+<br>
+Y = L sinθ
+<br>
+Z = 0
+</div>
 
-Coordinates
-| Step | Servo Angle (°) | Time (s) |
-|------|-----------------|----------|
-| 1    | 60              | 1        |
-| 2    | 90              | 1        |
-| 3    | 120             | 1        |
-| 4    | 90              | 1        |
+<h3>Motion Sequence</h3>
 
+<table>
+<tr>
+<th>Step</th>
+<th>Servo Angle (°)</th>
+<th>Time (s)</th>
+</tr>
+<tr><td>1</td><td>60</td><td>1</td></tr>
+<tr><td>2</td><td>90</td><td>1</td></tr>
+<tr><td>3</td><td>120</td><td>1</td></tr>
+<tr><td>4</td><td>90</td><td>1</td></tr>
+</table>
 
-If the servo horn length is 10 cm,
-| Angle (°) | X/L | Y/L | Z |
-|-----------|-----|-----|---|
-| 60        | 0.500 | 0.866 | 0 |
-| 90        | 0.000 | 1.000 | 0 |
-| 120       | -0.500 | 0.866 | 0 |
-| 90        | 0.000 | 1.000 | 0 |	
+<h3>Coordinates for Servo Horn Length = 10 cm</h3>
 
+<table>
+<tr>
+<th>Angle (°)</th>
+<th>X/L</th>
+<th>Y/L</th>
+<th>Z</th>
+</tr>
+<tr><td>60</td><td>0.500</td><td>0.866</td><td>0</td></tr>
+<tr><td>90</td><td>0.000</td><td>1.000</td><td>0</td></tr>
+<tr><td>120</td><td>-0.500</td><td>0.866</td><td>0</td></tr>
+<tr><td>90</td><td>0.000</td><td>1.000</td><td>0</td></tr>
+</table>
 
-**4. Torque Requirement**
+<hr>
 
-For a load,
-                                  T=F×r
-where
+<h2>4. Torque Requirement</h2>
 
-T = torque,
-F = force,
-r = arm length.
-The selected servo should provide torque greater than the calculated requirement.
+<div class="formula">
+T = F × r
+</div>
 
+<p>Where:</p>
+<ul>
+    <li>T = Torque</li>
+    <li>F = Applied Force</li>
+    <li>r = Arm Length</li>
+</ul>
 
-**5. Adaptor Selection**
-No separate adaptor was used in the prototype. The ESP32 and servo motor were powered through a regulated USB power supply​.
+<p>The selected servo motor should provide torque greater than the calculated requirement.</p>
 
-**6. Conclusion**
+<hr>
 
-Servo motor selected for accurate position control.
-ESP32 provides PWM control through GPIO 26.
-Motion sequence: 60° → 90° → 120° → 90°.
-Angular velocity: 30°/s.
-Motion represented in the XY plane with no Z-axis displacement.
-No external adaptor was required for the prototype.
+<h2>5. Adaptor Selection</h2>
+
+<p>No separate adaptor was used in the prototype.</p>
+
+<p>The ESP32 and servo motor were powered using a regulated USB power supply.</p>
+
+<hr>
+
+<h2>6. Conclusion</h2>
+
+<ul>
+    <li>Servo motor selected for accurate position control.</li>
+    <li>ESP32 provides PWM control through GPIO 26.</li>
+    <li>Motion sequence: 60° → 90° → 120° → 90°.</li>
+    <li>Angular velocity: 30°/s (0.524 rad/s).</li>
+    <li>Motion occurs in the XY plane with zero Z-axis displacement.</li>
+    <li>No external adaptor was required for the prototype.</li>
+</ul>
+
+</div>
+
+</body>
+</html>
